@@ -124,38 +124,38 @@ def show_dashboard():
     fig.tight_layout()
     st.pyplot(fig)
     plt.close(fig)
-st.subheader("Pie chart")
-fig2, ax2 = plt.subplots(figsize=(10, 7))
+    st.subheader("Pie chart")
+    fig2, ax2 = plt.subplots(figsize=(10, 7))
 
-wedges, texts, autotexts = ax2.pie(
+    wedges, texts, autotexts = ax2.pie(
     view["cases"],
     labels=None,
     autopct="%1.1f%%",
     startangle=90,
     pctdistance=0.75,
     textprops={"fontsize": 9}
-)
+    )
 
-legend_labels = [
+    legend_labels = [
     f"{category} ({cases:,})"
     for category, cases in zip(view["category"], view["cases"])
-]
+    ]
 
-ax2.legend(
+    ax2.legend(
     wedges,
     legend_labels,
     title="Category (Cases)",
     loc="center left",
     bbox_to_anchor=(1, 0.5),
     fontsize=8
-)
+    )
 
-ax2.set_title(f"Category distribution ({selected_year})")
-ax2.axis("equal")
-fig2.tight_layout()
+    ax2.set_title(f"Category distribution ({selected_year})")
+    ax2.axis("equal")
+    fig2.tight_layout()
 
-st.pyplot(fig2, use_container_width=True)
-plt.close(fig2)
+    st.pyplot(fig2, use_container_width=True)
+    plt.close(fig2)
     
     st.caption(
         "The chart uses the categories currently stored in this database. "
